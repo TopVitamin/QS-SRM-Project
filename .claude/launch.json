@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "srm-prototype",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "09-产品原型", "run", "dev", "--", "--port", "5173"],
+      "port": 5173
+    }
+  ]
+}
