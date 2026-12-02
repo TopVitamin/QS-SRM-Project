@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方向A · 指挥台</title>
+<style>
+  :root{
+    --bg:#f7f7f8; --panel:#ffffff; --line:#ebebee; --line2:#f1f1f3;
+    --tx:#18181b; --tx2:#52525b; --tx3:#8a8a94;
+    --ac:#4338ca; --ac-bg:#eef0ff;
+    --red:#dc2626; --red-bg:#fef2f2; --amb:#b45309; --amb-bg:#fffbeb; --grn:#15803d; --grn-bg:#f0fdf4; --blu:#1d4ed8; --blu-bg:#eff6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1440px;height:1024px;font:13px/1.45 "Inter","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;color:var(--tx);background:var(--bg);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  /* nav */
+  nav{width:224px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);background:var(--bg)}
+  .org{display:flex;align-items:center;gap:9px;padding:6px 8px 14px}
+  .logo{width:26px;height:26px;border-radius:7px;background:var(--tx);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+  .org b{font-size:13px;display:block}.org span{font-size:11px;color:var(--tx3)}
+  .search{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--tx3);margin-bottom:10px}
+  .search kbd{margin-left:auto}
+  kbd{font:11px/1 "Inter",system-ui;color:var(--tx3);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:#fff}
+  .ni{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:7px;color:var(--tx2);font-weight:500}
+  .ni.on{background:#fff;color:var(--tx);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
+  .ni .c{margin-left:auto;font-size:11px;color:var(--tx3)}
+  .ni.on .c{color:var(--ac);font-weight:600}
+  .sec{font-size:11px;color:var(--tx3);padding:14px 9px 4px;font-weight:500}
+  .sub{padding-left:34px;font-weight:400}
+  .me{margin-top:auto;display:flex;align-items:center;gap:9px;padding:8px}
+  .av{width:26px;height:26px;border-radius:50%;background:#e4e4f7;color:var(--ac);display:grid;place-items:center;font-size:11px;font-weight:600}
+  /* inbox */
+  .inbox{width:560px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+  .ih{padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+  .ih h1{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+  .ih h1 small{font-size:12px;color:var(--tx3);font-weight:400}
+  .filters{display:flex;gap:6px;margin-top:12px}
+  .chip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--tx2);font-size:12px;display:flex;gap:6px;align-items:center}
+  .chip.on{background:var(--tx);border-color:var(--tx);color:#fff}
+  .chip i{font-style:normal;color:var(--tx3)} .chip.on i{color:#a1a1aa}
+  .list{overflow:hidden;flex:1}
+  .grp{padding:14px 20px 6px;font-size:11px;font-weight:600;color:var(--tx3);display:flex;align-items:center;gap:8px}
+  .grp .bar{flex:1;height:1px;background:var(--line2)}
+  .row{display:grid;grid-template-columns:18px 1fr auto;gap:10px;padding:10px 20px;border-left:2px solid transparent;align-items:start}
+  .row:hover{background:#fafafa}
+  .row.sel{background:var(--ac-bg);border-left-color:var(--ac)}
+  .dot{width:8px;height:8px;border-radius:50%;margin-top:6px}
+  .t1{display:flex;gap:8px;align-items:center;font-weight:500}
+  .t1 .id{color:var(--tx3);font-weight:400;font-size:12px}
+  .t2{color:var(--tx2);font-size:12px;margin-top:2px}
+  .meta{text-align:right;font-size:12px;color:var(--tx3);white-space:nowrap}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:1px 6px;border-radius:4px;font-weight:500}
+  .r{color:var(--red);background:var(--red-bg)} .a{color:var(--amb);background:var(--amb-bg)} .g{color:var(--grn);background:var(--grn-bg)} .b{color:var(--blu);background:var(--blu-bg)} .n{color:var(--tx2);background:#f4f4f5}
+  .foot{border-top:1px solid var(--line);padding:9px 20px;font-size:12px;color:var(--tx3);display:flex;gap:16px}
+  .foot span{display:flex;gap:6px;align-items:center}
+  /* detail */
+  .detail{flex:1;display:flex;flex-direction:column;background:var(--panel)}
+  .dh{padding:16px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  .crumb{color:var(--tx3);font-size:12px}
+  .dh .act{margin-left:auto;display:flex;gap:8px}
+  .btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:#fff;font:500 12.5px/1 inherit;color:var(--tx)}
+  .btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+  .btn kbd{border-color:rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.8)}
+  .db{padding:22px 28px;overflow:hidden;flex:1}
+  .title{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+  .sub2{color:var(--tx2);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+  .callout{margin-top:18px;border:1px solid #fde4b8;background:linear-gradient(#fffcf5,#fffaf0);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:12px}
+  .callout .ic{width:28px;height:28px;border-radius:8px;background:#fef3c7;color:var(--amb);display:grid;place-items:center}
+  .callout b{font-weight:600}
+  .callout p{color:var(--tx2);margin-top:3px}
+  .h3{font-size:12px;font-weight:600;color:var(--tx3);margin:22px 0 8px;text-transform:none;display:flex;justify-content:space-between}
+  table{width:100%;border-collapse:collapse}
+  th{font-weight:500;color:var(--tx3);font-size:12px;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line2)}
+  td.rt,th.rt{text-align:right}
+  .strike{color:var(--tx3);text-decoration:line-through;margin-right:6px}
+  .tl{display:flex;flex-direction:column;gap:0}
+  .ev{display:grid;grid-template-columns:16px 1fr;gap:10px;padding:7px 0;position:relative}
+  .ev:before{content:"";position:absolute;left:7px;top:22px;bottom:-6px;width:1px;background:var(--line)}
+  .ev:last-child:before{display:none}
+  .ev i{width:9px;height:9px;border-radius:50%;border:2px solid #c7c7d1;background:#fff;margin:5px 0 0 3px}
+  .ev i.on{border-color:var(--amb)}
+  .ev .when{grid-column:2;color:var(--tx3);font-size:12px;margin-top:-4px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .kv{display:grid;grid-template-columns:96px 1fr;row-gap:8px;font-size:12.5px}
+  .kv dt{color:var(--tx3)}
+  .reply{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx3);display:flex;align-items:center;gap:10px}
+  .reply .btn{margin-left:auto}
+</style>
+</head>
+<body>
+<nav>
+  <div class="org"><div class="logo">QS</div><div><b>强盛 SRM</b><span>采购协同工作台</span></div></div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索单号 / 箱号<kbd>⌘K</kbd></div>
+  <div class="ni on"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>今日<span class="c num">9</span></div>
+  <div class="sec">订单</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>全部订单<span class="c num">146</span></div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>批量建单</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>交期风险<span class="c num">4</span></div>
+  <div class="sec">到货</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>发运在途<span class="c num">38</span></div>
+  <div class="ni"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>月台日历</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>采购退货</div>
+  <div class="sec">主数据</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>供应商</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>商品与供货</div>
+  <div class="sec">结算</div>
+  <div class="ni"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>对账<span class="c num">2</span></div>
+  <div class="ni"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>发票与付款</div>
+  <div class="me"><div class="av">张</div><div><b style="font-size:12.5px">张伟</b><div style="font-size:11px;color:var(--tx3)">跟单采购 · 分管 25 家</div></div></div>
+</nav>
+
+<section class="inbox">
+  <div class="ih">
+    <h1>今日 <small>12月2日 周三 · 9 件需要你处理</small></h1>
+    <div class="filters">
+      <span class="chip on">全部 <i class="num">9</i></span>
+      <span class="chip">超时未确认 <i class="num">3</i></span>
+      <span class="chip">交期 <i class="num">3</i></span>
+      <span class="chip">结算 <i class="num">1</i></span>
+      <span class="chip">系统 <i class="num">2</i></span>
+    </div>
+  </div>
+  <div class="list">
+    <div class="grp">紧急 <span class="bar"></span></div>
+    <div class="row sel"><span class="dot" style="background:var(--amb)"></span>
+      <div><div class="t1">交期风险 · 主控芯片缺料 <span class="id">PO-2411-0142 · 行20-2</span></div>
+      <div class="t2">东莞强盛精工 · 65W氮化镓三口快充头 · 4,000 PCS · 12/15 → 12/22</div></div>
+      <div class="meta">10 分钟前<br><span class="tag a">影响美西船期</span></div></div>
+    <div class="row"><span class="dot" style="background:var(--red)"></span>
+      <div><div class="t1">超时未确认 <span class="id">PO-2412-0087</span></div>
+      <div class="t2">东莞强盛精工 · 65W氮化镓三口快充头 · 12,000 PCS · ¥486,000</div></div>
+      <div class="meta num">已发布 31h<br><span class="tag r">超时 7h</span></div></div>
+    <div class="row"><span class="dot" style="background:var(--red)"></span>
+      <div><div class="t1">超时未确认 <span class="id">PO-2412-0091</span></div>
+      <div class="t2">惠州锐能电源 · 20000mAh 65W移动电源 · 3,000 PCS</div></div>
+      <div class="meta num">已发布 27h<br><span class="tag r">超时 3h</span></div></div>
+    <div class="row"><span class="dot" style="background:var(--red)"></span>
+      <div><div class="t1">超时未确认 · 供应商未上线 <span class="id">PO-2412-0093</span></div>
+      <div class="t2">东莞恒达塑胶 · 65W防火PC外壳套件 · 20,000 SET · 可代录</div></div>
+      <div class="meta num">已发布 25h<br><span class="tag r">超时 1h</span></div></div>
+    <div class="grp">今天内 <span class="bar"></span></div>
+    <div class="row"><span class="dot" style="background:var(--blu)"></span>
+      <div><div class="t1">交期建议 <span class="id">PO-2411-0156 · 行10</span></div>
+      <div class="t2">深圳鸿川线缆 · C-to-C 100W编织线 1.5m · 要求 12/10，建议 12/13</div></div>
+      <div class="meta">2 小时前<br><span class="tag n">+3 天</span></div></div>
+    <div class="row"><span class="dot" style="background:var(--blu)"></span>
+      <div><div class="t1">交期建议 <span class="id">PO-2411-0160 · 行10</span></div>
+      <div class="t2">深圳芯岳半导体 · 65W主控GaN芯片组 · 要求 12/08，建议 12/06</div></div>
+      <div class="meta">昨天 18:40<br><span class="tag g">提前 2 天</span></div></div>
+    <div class="row"><span class="dot" style="background:var(--blu)"></span>
+      <div><div class="t1">对账差异退回 <span class="id">REC-2411-018</span></div>
+      <div class="t2">惠州锐能电源 · 对 1 条扣款提出异议 · ¥1,200.00</div></div>
+      <div class="meta">昨天 16:05<br><span class="tag n">需核实</span></div></div>
+    <div class="grp">关注 <span class="bar"></span></div>
+    <div class="row"><span class="dot" style="background:#a1a1aa"></span>
+      <div><div class="t1">推送 ERP 失败 <span class="id">PO-2411-0149</span></div>
+      <div class="t2">接口超时，已自动重试 3 次 · 幂等键 PO-2411-0149-v2</div></div>
+      <div class="meta">今天 08:12<br><span class="tag n">可重推</span></div></div>
+    <div class="row"><span class="dot" style="background:#a1a1aa"></span>
+      <div><div class="t1">合同 26 天后到期</div>
+      <div class="t2">深圳鸿川线缆 · 2026 年度框架协议 · 到期后将阻断新建订单</div></div>
+      <div class="meta">12/28 到期<br><span class="tag a">需续签</span></div></div>
+  </div>
+  <div class="foot"><span><kbd>J</kbd><kbd>K</kbd>上下</span><span><kbd>A</kbd>接受</span><span><kbd>R</kbd>驳回</span><span><kbd>E</kbd>完成</span><span><kbd>/</kbd>筛选</span></div>
+</section>
+
+<section class="detail">
+  <div class="dh">
+    <span class="crumb">订单 / PO-2411-0142 / 交货计划 20-2</span>
+    <div class="act">
+      <span class="btn">联系供应商</span>
+      <span class="btn">驳回</span>
+      <span class="btn p">接受新交期 <kbd>A</kbd></span>
+    </div>
+  </div>
+  <div class="db">
+    <div class="title">65W氮化镓三口快充头 第二批延后 7 天</div>
+    <div class="sub2"><span>东莞强盛精工电子 · SUP-001 · 参股核心厂</span><span>跨境 B2C · 亚马逊美西</span><span class="num">CGDD-20261108-0142</span></div>
+
+    <div class="callout">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <div><b>接受后会错过 12/20 美西头程截关</b>
+        <p>计划部为这批货订的是 12/20 盐田截关的船位。新交期 12/22 + 宝安集货 2 天，最早赶上 12/27 的下一班。建议先问供应商能否把 2,000 PCS 按原期先交。</p></div>
+    </div>
+
+    <div class="h3"><span>交货计划</span><span style="font-weight:400">行 20 · 65W氮化镓三口快充头（国标黑） · SP-10023 · 合计 12,000 PCS</span></div>
+    <table>
+      <tr><th>计划行</th><th>要求交期</th><th>承诺交期</th><th class="rt">数量</th><th class="rt">已发 / 已收</th><th>状态</th></tr>
+      <tr><td class="num">20-1</td><td class="num">11/30</td><td class="num">11/30</td><td class="rt num">4,000</td><td class="rt num">4,000 / 3,980</td><td><span class="tag g">已收货 · 缺量 20</span></td></tr>
+      <tr style="background:#fffcf3"><td class="num"><b>20-2</b></td><td class="num">12/15</td><td class="num"><span class="strike">12/15</span><b>12/22</b></td><td class="rt num">4,000</td><td class="rt num">0 / 0</td><td><span class="tag a">供应商报风险</span></td></tr>
+      <tr><td class="num">20-3</td><td class="num">12/30</td><td class="num">12/30</td><td class="rt num">4,000</td><td class="rt num">0 / 0</td><td><span class="tag n">生产中</span></td></tr>
+    </table>
+
+    <div class="two">
+      <div>
+        <div class="h3"><span>供应商说明</span></div>
+        <div class="tl">
+          <div class="ev"><i class="on"></i><div><b>报告交期风险</b> · 原因：缺料（主控芯片）<div style="color:var(--tx2);margin-top:3px">芯岳的 GaN 芯片 12/6 才到厂，SMT 排到 12/9，组装老化 10 天。可以先交 2,000，剩下 12/22。</div></div><span class="when">10 分钟前 · H5 · 黄经理</span></div>
+          <div class="ev"><i></i><div>回复交期问询：能按期</div><span class="when">11/25 · 系统问询（T-20）</span></div>
+          <div class="ev"><i></i><div>确认接单，全部行已接受</div><span class="when">11/08 · PC · 黄经理</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="h3"><span>关联</span></div>
+        <dl class="kv">
+          <dt>上游物料</dt><dd>PO-2411-0160 芯岳芯片 · 交期 12/06</dd>
+          <dt>头程船期</dt><dd class="num">12/20 盐田截关 · 美西 ONT8</dd>
+          <dt>已发运</dt><dd>ASN-2411-0311 · 12 箱 · 已收货</dd>
+          <dt>合同</dt><dd>CON-2026-001 · 有效至 2027/03/31</dd>
+          <dt>跟单</dt><dd>张伟 · 计划 王敏</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="reply"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>回复黄经理：能否先交 2,000 PCS 赶 12/20 船期？<span class="btn">发送</span></div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方向C · 工作簿</title>
+<style>
+  :root{
+    --bg:#111214; --p1:#17181b; --p2:#1d1f23; --p3:#25272c; --line:#2a2c31; --line2:#222428;
+    --tx:#ececee; --tx2:#a7a9b0; --tx3:#6f727b;
+    --ac:#c6f24e; --ac-dim:#2b3315;
+    --red:#ff7a6b; --red-bg:#3a1f1c; --amb:#f5c451; --amb-bg:#3a3018; --grn:#6ee7a8; --grn-bg:#173326; --blu:#7cb4ff; --blu-bg:#1b2a40;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1440px;height:1024px;font:12.5px/1.45 "Inter","PingFang SC",system-ui,sans-serif;color:var(--tx);background:var(--bg);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums;font-family:"JetBrains Mono","SF Mono","Menlo","PingFang SC",monospace;font-size:12px}
+  svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .rail{width:56px;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+  .lg{width:30px;height:30px;border-radius:8px;background:var(--ac);color:#111;font-weight:800;font-size:12px;display:grid;place-items:center;margin-bottom:10px}
+  .ri{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--tx3);position:relative}
+  .ri.on{background:var(--p3);color:var(--tx)}
+  .ri .bd{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .rail .sp{flex:1}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .top{height:52px;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:14px;font-weight:600}
+  .top .path{color:var(--tx3)}
+  .cmd{margin-left:auto;display:flex;align-items:center;gap:8px;width:340px;padding:6px 10px;background:var(--p2);border:1px solid var(--line);border-radius:8px;color:var(--tx3)}
+  .cmd kbd,kbd{margin-left:auto;font:11px/1 "Inter";border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--tx2);background:var(--p3)}
+  .views{display:flex;align-items:center;gap:2px;padding:10px 18px 0;border-bottom:1px solid var(--line)}
+  .v{padding:7px 12px 9px;color:var(--tx3);font-weight:500;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center}
+  .v.on{color:var(--tx);border-bottom-color:var(--ac)}
+  .v i{font-style:normal;font-size:11px;padding:0 6px;border-radius:999px;background:var(--p3);color:var(--tx2)}
+  .v.on i{background:var(--ac-dim);color:var(--ac)}
+  .v.add{color:var(--tx3)}
+  .tools{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line)}
+  .tb{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;background:var(--p2);border:1px solid var(--line);color:var(--tx2)}
+  .tb b{color:var(--tx);font-weight:500}
+  .tb.ac{border-color:#4a5a1f;color:var(--ac);background:var(--ac-dim)}
+  .tools .r{margin-left:auto;display:flex;gap:8px}
+  .wrap{flex:1;display:flex;min-height:0}
+  .grid{flex:1;overflow:hidden;position:relative}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  th{position:sticky;top:0;background:var(--p1);text-align:left;font-weight:500;color:var(--tx3);font-size:11.5px;padding:8px 8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line2);white-space:nowrap}
+  td{padding:0 8px;height:38px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;color:var(--tx)}
+  td.rt,th.rt{text-align:right}
+  tr.g td{background:var(--p1);height:32px;color:var(--tx2);font-weight:600;font-size:12px}
+  tr.g td span{color:var(--tx3);font-weight:400;margin-left:8px}
+  tr.sel td{background:#1d2213}
+  tr.sel td:first-child{box-shadow:inset 2px 0 0 var(--ac)}
+  .cb{width:14px;height:14px;border:1.5px solid var(--tx3);border-radius:3px;display:inline-block;vertical-align:middle}
+  .cb.on{background:var(--ac);border-color:var(--ac);position:relative}
+  .cb.on:after{content:"";position:absolute;left:3.5px;top:0.5px;width:4px;height:8px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .s{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;padding:2px 7px;border-radius:5px}
+  .s:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .sr{color:var(--red);background:var(--red-bg)} .sa{color:var(--amb);background:var(--amb-bg)} .sg{color:var(--grn);background:var(--grn-bg)} .sb{color:var(--blu);background:var(--blu-bg)} .sn{color:var(--tx2);background:var(--p3)}
+  .dim{color:var(--tx3)}
+  .delta{font-weight:600}
+  .edit{outline:1px solid var(--ac);outline-offset:-4px;border-radius:4px;background:#1c2111}
+  .nx{color:var(--ac);font-weight:500}
+  .bulk{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#f3f3f1;color:#111;border-radius:12px;padding:6px 6px 6px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .bulk b{font-weight:600;margin-right:8px}
+  .bb{height:30px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:6px;font-weight:500;color:#333}
+  .bb.p{background:#111;color:var(--ac)}
+  .bb kbd{background:transparent;border-color:#ccc;color:#777}
+  .side{width:256px;border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--p1)}
+  .side h3{font-size:11.5px;color:var(--tx3);font-weight:500;margin-bottom:8px}
+  .stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .st{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .st .big{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .st .lb{color:var(--tx3);font-size:11.5px}
+  .st.hot .big{color:var(--red)}
+  .heat{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .hc{height:26px;border-radius:5px;background:var(--p3);display:grid;place-items:center;font-size:10.5px;color:var(--tx3)}
+  .h1{background:#2a3a1a;color:var(--ac)} .h2{background:#4a3b14;color:var(--amb)} .h3{background:#5a2620;color:var(--red)}
+  .feed div{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line2);color:var(--tx2)}
+  .feed b{color:var(--tx);font-weight:500}
+  .feed .t{margin-left:auto;color:var(--tx3);font-size:11px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="rail">
+  <div class="lg">QS</div>
+  <div class="ri on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="bd"></span></div>
+  <div class="ri"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+  <div class="ri"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+  <div class="ri"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></div>
+  <div class="ri"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div>
+  <div class="ri"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+  <div class="sp"></div>
+  <div class="ri"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+</div>
+
+<div class="main">
+  <div class="top"><h1>订单行工作簿</h1><span class="path">张伟 · 分管 25 家 · 在途 342 行</span>
+    <div class="cmd"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>输入命令或单号… 如 “接受 0156”<kbd>⌘K</kbd></div>
+  </div>
+  <div class="views">
+    <span class="v on">需要我处理 <i>9</i></span>
+    <span class="v">超时未确认 <i>3</i></span>
+    <span class="v">交期风险 <i>4</i></span>
+    <span class="v">本周到货 <i>7</i></span>
+    <span class="v">亚马逊旺季备货 <i>58</i></span>
+    <span class="v">全部在途 <i>342</i></span>
+    <span class="v add">＋ 保存视图</span>
+  </div>
+  <div class="tools">
+    <span class="tb ac">分组 <b>待办类型</b></span>
+    <span class="tb">排序 <b>影响 ↓</b></span>
+    <span class="tb">筛选 <b>业务线：全部</b></span>
+    <span class="tb">供应商 <b>任意</b></span>
+    <div class="r"><span class="tb">列 14/22</span><span class="tb">导出</span></div>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <table>
+        <tr><th style="width:34px"><span class="cb"></span></th><th>订单 · 行</th><th>供应商</th><th>商品</th><th class="rt">数量</th><th>要求交期</th><th>承诺交期</th><th class="rt">偏差</th><th>响应</th><th>风险</th><th>ERP</th><th>下一步</th></tr>
+        <tr class="g"><td colspan="12">交期变化 · 3<span>供应商提出了新交期，等你裁决</span></td></tr>
+        <tr class="sel"><td><span class="cb on"></span></td><td class="num">PO-2411-0142 · 20-2</td><td>东莞强盛精工</td><td>65W三口快充头</td><td class="rt num">4,000</td><td class="num">12/15</td><td class="num edit">12/22</td><td class="rt num delta" style="color:var(--red)">+7d</td><td><span class="s sg">已接单</span></td><td><span class="s sa">缺料</span></td><td><span class="s sg">已同步</span></td><td class="nx">错过截关 →</td></tr>
+        <tr class="sel"><td><span class="cb on"></span></td><td class="num">PO-2411-0156 · 10</td><td>深圳鸿川线缆</td><td>C-to-C 编织线</td><td class="rt num">8,000</td><td class="num">12/10</td><td class="num">12/13</td><td class="rt num delta" style="color:var(--amb)">+3d</td><td><span class="s sb">交期建议</span></td><td><span class="s sn">产能</span></td><td><span class="s sn">未推送</span></td><td class="nx">接受 / 驳回</td></tr>
+        <tr class="sel"><td><span class="cb on"></span></td><td class="num">PO-2411-0160 · 10</td><td>深圳芯岳半导体</td><td>65W主控GaN芯片组</td><td class="rt num">15,000</td><td class="num">12/08</td><td class="num">12/06</td><td class="rt num delta" style="color:var(--grn)">−2d</td><td><span class="s sb">交期建议</span></td><td><span class="s sn">—</span></td><td><span class="s sn">未推送</span></td><td class="nx">接受 / 驳回</td></tr>
+        <tr class="g"><td colspan="12">超时未确认 · 3<span>发布超过 24 小时，系统不会默认同意</span></td></tr>
+        <tr><td><span class="cb"></span></td><td class="num">PO-2412-0087 · 3 行</td><td>东莞强盛精工</td><td>65W三口快充头 等</td><td class="rt num">12,000</td><td class="num">01/10</td><td class="dim">—</td><td class="rt dim">—</td><td><span class="s sr">超时 7h</span></td><td><span class="s sn">—</span></td><td><span class="s sn">未推送</span></td><td class="nx">催办</td></tr>
+        <tr><td><span class="cb"></span></td><td class="num">PO-2412-0091 · 2 行</td><td>惠州锐能电源</td><td>20000mAh 移动电源</td><td class="rt num">3,000</td><td class="num">01/05</td><td class="dim">—</td><td class="rt dim">—</td><td><span class="s sr">超时 3h</span></td><td><span class="s sn">—</span></td><td><span class="s sn">未推送</span></td><td class="nx">催办</td></tr>
+        <tr><td><span class="cb"></span></td><td class="num">PO-2412-0093 · 1 行</td><td>东莞恒达塑胶 </td><td>65W PC外壳套件</td><td class="rt num">20,000</td><td class="num">12/20</td><td class="dim">—</td><td class="rt dim">—</td><td><span class="s sr">超时 1h</span></td><td><span class="s sn">—</span></td><td><span class="s sn">未推送</span></td><td class="nx">代录确认</td></tr>
+        <tr class="g"><td colspan="12">其他 · 3</td></tr>
+        <tr><td><span class="cb"></span></td><td class="num">REC-2411-018</td><td>惠州锐能电源</td><td class="dim">对账差异 · 扣款异议</td><td class="rt num">¥1,200.00</td><td class="dim">—</td><td class="dim">—</td><td class="rt dim">—</td><td><span class="s sb">已退回</span></td><td><span class="s sn">—</span></td><td class="dim">—</td><td class="nx">核实扣款</td></tr>
+        <tr><td><span class="cb"></span></td><td class="num">PO-2411-0149</td><td>深圳鸿川线缆</td><td class="dim">推送 ERP 超时 ×3</td><td class="rt dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="rt dim">—</td><td><span class="s sg">已接单</span></td><td><span class="s sn">—</span></td><td><span class="s sr">失败</span></td><td class="nx">重推</td></tr>
+        <tr><td><span class="cb"></span></td><td class="num">CON-2026-007</td><td>深圳鸿川线缆</td><td class="dim">框架协议 26 天后到期</td><td class="rt dim">—</td><td class="num">12/28</td><td class="dim">—</td><td class="rt dim">—</td><td class="dim">—</td><td><span class="s sa">临期</span></td><td class="dim">—</td><td class="nx">发起续签</td></tr>
+      </table>
+      <div class="bulk"><b>已选 3 行</b><span class="bb">批量接受交期 <kbd>A</kbd></span><span class="bb">批量驳回 <kbd>R</kbd></span><span class="bb">发消息</span><span class="bb p">查看对计划影响</span></div>
+    </div>
+    <aside class="side">
+      <div><h3>今天</h3>
+        <div class="stat">
+          <div class="st hot"><div class="big num" style="font-family:inherit">3</div><div class="lb">超时未确认</div></div>
+          <div class="st"><div class="big" style="color:var(--amb)">4</div><div class="lb">交期风险</div></div>
+          <div class="st"><div class="big">7</div><div class="lb">本周到货批次</div></div>
+          <div class="st"><div class="big">96%</div><div class="lb">本月 24h 响应率</div></div>
+        </div>
+      </div>
+      <div><h3>未来 5 周风险热度（计划行数）</h3>
+        <div class="heat">
+          <div class="hc h1">W49 · 6</div><div class="hc h2">W50 · 9</div><div class="hc h3">W51 · 4</div><div class="hc h2">W52 · 7</div><div class="hc h1">W1 · 5</div>
+        </div>
+      </div>
+      <div class="feed"><h3>供应商动态</h3>
+        <div><b>黄经理</b> 报告交期风险 0142<span class="t">10 分钟前</span></div>
+        <div><b>鸿川·刘</b> 提交交期建议 0156<span class="t">2 小时前</span></div>
+        <div><b>芯岳·周</b> 建议提前交货 0160<span class="t">昨天</span></div>
+        <div><b>锐能·会计</b> 对账退回 018<span class="t">昨天</span></div>
+        <div><b>恒达</b> 微信回复“可以做”<span class="t">昨天</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>
