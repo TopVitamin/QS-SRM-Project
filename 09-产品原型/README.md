@@ -1,87 +1,42 @@
-# 强盛SRM前端原型
+# 强盛 SRM 产品原型
 
-可运行的采购工作台和供应商门户。接口由浏览器里的MSW拦截，示例数据存在localStorage，没有真实后端。
+采购协同工作台（PC）+ 供应商门户（PC）+ 供应商手机端（H5）三端可交互原型。数据为课程推演的模拟数据，演示基准时间为 2026-12-02（周三）09:40。
 
-示例数据用来点通流程，不是一期验收数据，通过标准见「38」。
+设计依据：[04-调研审查与原型重构](../04-调研审查与原型重构/02-补强调研与原型重构方案.md)、[主流 SRM 设计与使用方式调研](../04-调研审查与原型重构/03-主流SRM设计与使用方式调研.md)、视觉方向 D（浅色国产风格行级工作台）。
 
-## 启动
-
-需要Node 22.12及以上。
+## 运行
 
 ```bash
-cd 09-产品原型
 npm install
 npm run dev
 ```
 
-浏览器打开终端提示的本地地址（默认`http://localhost:5173`）。入口是Hash路由：`#/`选身份，`#/buyer`进采购工作台，`#/portal`进供应商门户。
-
-| 脚本 | 作用 |
-| --- | --- |
-| `npm run dev` | 开发服务器 |
-| `npm run build` | 类型检查后打到`dist/`，可放到任意子路径下静态托管 |
-| `npm run preview` | 预览构建结果 |
-| `npm run typecheck` | `tsc -b` |
-| `npm run lint` | oxlint |
-| `npm run check:seed` | 回放示例数据，核对数量和状态对得上 |
-
-构建产物用相对`base`，Hash路由不依赖服务端回退。开发服务器会读仓库根目录的`01-全局背景信息/11.待对齐事项.md`，悬停「待确认-n」看原文。
-
-## 入口
-
-打开后先选演示身份，没有真实登录。
-
-- 采购工作台：企业侧角色进同一套菜单，按钮按角色显隐。采购员甲能走建单、审核、代录；财务对账开票；仓储确认预约；品质复核齐套和准入。
-- 供应商门户：只看本公司的订单、发货、对账和税票。建议用「示例线材」或「示例充电头」，待办比较全。
-- 门户未开通的供应商（如示例电子）不进门户，由采购代录；入口页有说明。
-
-页头常驻「示例数据」。工作台「原型配置」可以改待确认开关、模拟ERP成败、重置示例数据。
+右上角「演示视角」切换三端；门户和手机端可切换当前供应商，用来演示数据隔离。所有操作会真实改变数据并保存在浏览器本地，右上角刷新图标可重置演示数据。
 
 ## 页面
 
-编号和设计说明第五节一致。采购工作台：
+| 端 | 页面 |
+| --- | --- |
+| 采购端 `/buyer` | 我的待办、订单行工作台、采购订单 / 详情 / 新建 / 批量建单、交期风险、发运在途、月台日历、采购退货、供应商 / 360 详情、商品与供货、合同、对账 / 详情、发票与付款、集成监控 |
+| 供应商门户 `/portal` | 我的待办、采购订单（逐行确认 / 变更确认 / 报告交期风险）、待发货、发货向导、发货单、采购退货、对账与开票、回款进度、企业资料 |
+| 供应商手机端 `/h5` | 待办、订单确认、发货与签收单拍照、对账确认与回款 |
 
-| 编号 | 页面 | 路由 |
-| --- | --- | --- |
-| C01 | 入口 | `/` |
-| B01 | 我的待办 | `/buyer` |
-| B02 | 采购订单 | `/buyer/orders` |
-| B03 / B04 | 新建、编辑草稿 | `/buyer/orders/new`、`/buyer/orders/:id/edit` |
-| B05 | 订单详情 | `/buyer/orders/:id` |
-| B06 | 发起变更 | `/buyer/orders/:id/change` |
-| B07 | 审核中心 | `/buyer/approvals` |
-| B08 / B09 | 订单变更 | `/buyer/changes`、`/buyer/changes/:id` |
-| B10 | 交期建议 | `/buyer/suggestions` |
-| B11 | ERP推送监控 | `/buyer/erp-sync` |
-| B12 / B13 / B14 | 发货单 | `/buyer/shipments`、`/buyer/shipments/:id`、`/buyer/shipments/new` |
-| B15 | 预约看板 | `/buyer/appointments` |
-| B16 | 收货结果 | `/buyer/receipts` |
-| B17 | 交付预警 | `/buyer/alerts` |
-| B18 | 箱码追溯 | `/buyer/trace` |
-| B19 / B20 | 对账单 | `/buyer/reconciliations`、`/buyer/reconciliations/:id` |
-| B21 / B22 | 开票申请 | `/buyer/invoice-requests`、`/buyer/invoice-requests/:id` |
-| B23 | 税票登记 | `/buyer/invoices` |
-| B24 | 红字确认 | `/buyer/red-letters` |
-| B25 / B26 | 供应商档案 | `/buyer/suppliers`、`/buyer/suppliers/:code` |
-| B27 / B28 | 供应商准入 | `/buyer/admissions`、`/buyer/admissions/new`、`/buyer/admissions/:id` |
-| B29 | 绩效看板 | `/buyer/performance` |
-| B30 | 操作日志 | `/buyer/audit-logs` |
-| B31 | 原型配置 | `/buyer/prototype-settings` |
+## 演示主线
 
-供应商门户（发货、收货、对账、红字确认和工作台共用页面，入口前缀换成`/portal`）：
+1. 采购端「我的待办」：强盛精工报告 65W 快充头第 2 批缺料延期，3 张订单超时未确认。
+2. 「订单行工作台」点开该行：抽屉提示赶不上 12/20 美西截关，选择「拆分接受」。
+3. 切到供应商门户（强盛精工）：逐行确认 `PO-2412-0087`；在「待发货」勾选计划行，按箱规自动装箱、预约宝安主仓月台、打印外箱码。
+4. 回到采购端「月台日历」批准预约；「订单行工作台」查看「变更待供应商确认」。
+5. 切到手机端（锐能电源）：确认采购改量的变更、确认订单。
+6. 采购端「对账」处理锐能的扣款异议；「发票与付款」审批并登记线下打款，生成付款单推送金蝶。
 
-| 编号 | 页面 | 路由 |
-| --- | --- | --- |
-| P01 | 首页 | `/portal` |
-| P02 / P03 | 采购订单 | `/portal/orders`、`/portal/orders/:id` |
-| P04 / P05 / P06 / P07 | 发货单、新建、详情、箱码打印 | `/portal/shipments`、`/portal/shipments/new`、`/portal/shipments/:id`、`/portal/shipments/:id/labels` |
-| P08 | 预约送货 | `/portal/appointments` |
-| P09 | 收货与退货 | `/portal/receipts` |
-| P10 / P11 | 对账单 | `/portal/reconciliations`、`/portal/reconciliations/:id` |
-| P12 | 开票 | `/portal/invoicing` |
-| P13 | 红字确认 | `/portal/red-letters` |
-| P14 | 账户 | `/portal/account` |
+## 目录
 
-越权打开别人的单据就地显示「无权查看」，不跳转。
-
-设计说明见[前端设计说明.md](前端设计说明.md)。修改规则见[AGENTS.md](AGENTS.md)。
+```
+src/
+  store/      数据模型、模拟数据、业务动作（接受交期、逐行确认、变更确认、建发货单、对账、付款）
+  layouts/    三端外壳、全局搜索（Ctrl K）、演示视角切换
+  components/ 通用组件（状态标签、视图页签、抽屉、弹窗、时间线、流程条）
+  lib/        格式化、外箱码生成
+  pages/      buyer/ portal/ h5/
+```

@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Geist Variable', -apple-system, system-ui, sans-serif;
+  --font-num: 'Geist Variable', 'PingFang SC', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--primary);
+  --color-destructive: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-line: var(--border);
+  --color-line2: var(--line2);
+  --color-head: var(--head);
+  --color-tx: var(--foreground);
+  --color-tx2: var(--tx2);
+  --color-tx3: var(--muted-foreground);
+  --color-brand: var(--primary);
+  --color-brand-bg: var(--accent);
+  --color-brand-line: var(--brand-line);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-purple: var(--purple);
+  --color-purple-bg: var(--purple-bg);
+  --color-gray-tag: var(--gray-tag);
+  --color-gray-bg: var(--gray-bg);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+}
+
+:root {
+  --background: #f3f4f6;
+  --foreground: #1f2329;
+  --card: #ffffff;
+  --primary: #1f5fd6;
+  --accent: #eef4ff;
+  --brand-line: #c9dafb;
+  --muted: #f4f5f7;
+  --muted-foreground: #8a919c;
+  --tx2: #4b5563;
+  --border: #e5e7eb;
+  --line2: #f0f1f3;
+  --head: #f7f8fa;
+  --danger: #d43f3a;
+  --danger-bg: #fdf0ef;
+  --warn: #b86e00;
+  --warn-bg: #fff6e5;
+  --ok: #16804a;
+  --ok-bg: #ecf7f0;
+  --purple: #7a3fd1;
+  --purple-bg: #f4eefd;
+  --gray-tag: #5f6670;
+  --gray-bg: #f1f2f4;
+  --radius: 6px;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* 细滚动条 */
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #d6d9de; border-radius: 4px; border: 2px solid transparent; background-clip: content-box; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+/* 数据表格 */
+.grid-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.grid-table th {
+  position: sticky; top: 0; z-index: 2; background: var(--head); text-align: left; font-weight: 500; color: var(--tx2);
+  font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.grid-table td { padding: 8px 10px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+.grid-table tbody tr:hover td { background: #fafbfd; }
+.grid-table tr.is-sel td { background: #f3f7ff !important; }
+.grid-table tr.is-sel td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
+.grid-table tr.is-group td { background: #fafbfc; color: var(--tx2); font-weight: 600; font-size: 12.5px; padding: 7px 10px; }
+.grid-table .rt { text-align: right; }
+.grid-table.compact td { padding: 6px 10px; }
+
+.old-val { color: var(--muted-foreground); text-decoration: line-through; margin-right: 4px; }
+.new-val { color: var(--purple); font-weight: 600; }
+
+@keyframes slide-in-right { from { transform: translateX(16px); opacity: 0 } to { transform: none; opacity: 1 } }
+.anim-drawer { animation: slide-in-right .18s ease-out; }

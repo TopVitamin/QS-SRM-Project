@@ -1,0 +1,575 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-info: var(--info);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /*
+     * 外观由两个维度组合：
+     *   主题色 [data-theme] → 品牌色及其衍生色（--brand*）
+     *   界面风格 [data-style] → 侧边栏、顶栏、页签、面板、圆角、阴影等结构细节
+     * 名称与预览见 src/lib/theme.ts，两处需保持一致
+     */
+    --brand: #0f8a7e;
+    --brand-chart-2: #e8a33d;
+    /* 品牌色出现在深色底（深色侧边栏）上时使用的颜色，深色主题色需单独提亮 */
+    --brand-on-dark: var(--brand);
+    --brand-deep: color-mix(in oklab, var(--brand) 72%, #000);
+    --brand-light: color-mix(in oklab, var(--brand) 55%, #fff);
+    /* 信息色：「已审核」等状态。固定为蓝色，不跟随主题色，避免与已完成（绿）、部分完成（紫）、草稿（灰）、已关闭（红）等状态色混淆 */
+    --info: #2f6fb0;
+
+    --background: #f5f6f8;
+    --foreground: #1f2329;
+    --card: #ffffff;
+    --card-foreground: #1f2329;
+    --popover: #ffffff;
+    --popover-foreground: #1f2329;
+    --primary: var(--brand);
+    --primary-foreground: #ffffff;
+    --secondary: #f2f3f5;
+    --secondary-foreground: #1f2329;
+    --muted: #f2f3f5;
+    --muted-foreground: #646a73;
+    --accent: color-mix(in oklab, var(--brand) 10%, #ffffff);
+    --accent-foreground: var(--brand);
+    --destructive: #d9363e;
+    --border: #e4e6eb;
+    --input: #d0d3d9;
+    --ring: color-mix(in oklab, var(--brand) 60%, #ffffff);
+    --chart-1: var(--brand);
+    --chart-2: var(--brand-chart-2);
+    --chart-3: #8f959e;
+    --chart-4: #d9363e;
+    --chart-5: #6b4fa0;
+    --radius: 0.375rem;
+    /* 表头与表格悬停行（不透明，固定列与普通列一致） */
+    --table-head-bg: color-mix(in oklab, var(--muted) 65%, var(--card));
+    --table-row-hover: color-mix(in oklab, var(--muted) 48%, var(--card));
+    --table-stripe: color-mix(in oklab, var(--muted) 26%, var(--card));
+    /* 选中页签的文字与下划线颜色 */
+    --tab-active-fg: var(--brand);
+    /* 顶栏与 Logo 区高度；紧凑顶栏时变薄 */
+    --header-h: 3.5rem;
+
+    /* shadcn sidebar 变量（本项目侧边栏使用下方 --menu-* 系列） */
+    --sidebar: #1d2229;
+    --sidebar-foreground: #c4c9d1;
+    --sidebar-primary: var(--brand);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #151a20;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #2b313a;
+    --sidebar-ring: var(--brand);
+}
+
+[data-topbar='compact'] { --header-h: 2.5rem; }
+
+/* ========== 主题色 ========== */
+[data-theme='zangqing'] { --brand: #24508c; --brand-chart-2: #e8a33d; --brand-on-dark: #3a6db5; }
+[data-theme='zhusha'] { --brand: #c0392b; --brand-chart-2: #3d4651; }
+[data-theme='zhehuang'] { --brand: #b8741a; --brand-chart-2: #3d4651; }
+[data-theme='daizi'] { --brand: #6b4fa0; --brand-chart-2: #e8a33d; --brand-on-dark: #7d62b3; }
+/* 墨黑：按钮等用黑色，深色底上的选中态改用金色点缀，避免黑色压在深色侧边栏上看不清 */
+[data-theme='mohei'] {
+    --brand: #2b2f36;
+    --brand-chart-2: #c8a064;
+    --brand-on-dark: #b08d57;
+    --brand-light: #c8a064;
+    --accent: #eceef1;
+}
+
+/* ========== 界面风格 ========== */
+
+/* 经典：深色侧边栏 + 白色顶栏，品牌色填充选中项，面板细边框 */
+:root,
+[data-style='classic'] {
+    --panel-shadow: 0 0 0 1px #e4e6eb;
+    --header-bg: #ffffff;
+    --header-fg: #1f2329;
+    --header-muted: #646a73;
+    --header-hover: #f2f3f5;
+    --header-divider: #e4e6eb;
+    --header-primary: var(--brand);
+    --header-primary-fg: #ffffff;
+    --header-badge-bg: var(--destructive);
+    --header-badge-fg: #ffffff;
+    --header-shadow: inset 0 -1px 0 #e4e6eb;
+    --sidebar-bg: #1d2229;
+    --sidebar-shadow: none;
+    --sidebar-divider: rgb(255 255 255 / 0.08);
+    --sidebar-logo-bg: #151a20;
+    --sidebar-logo-fg: #ffffff;
+    --sidebar-footer-fg: rgb(255 255 255 / 0.45);
+    --logo-mark-bg: var(--brand-on-dark);
+    --menu-fg: #c4c9d1;
+    --menu-hover-fg: #ffffff;
+    --menu-hover-bg: transparent;
+    --menu-group-active-fg: #ffffff;
+    --submenu-bg: #151a20;
+    --menu-active-bg: var(--brand-on-dark);
+    --menu-active-fg: #ffffff;
+    --menu-active-bar: transparent;
+    --tabs-bg: #ffffff;
+}
+
+/* 分栏：窄的深色图标栏，二级菜单点击后浮出；白色顶栏，面板细边框、小圆角，内容区更宽 */
+[data-style='split'] {
+    --radius: 0.25rem;
+    --rail-bg: #1d2229;
+    --rail-fg: rgb(255 255 255 / 0.62);
+    --logo-mark-bg: var(--brand-on-dark);
+}
+
+/* 政企：品牌色通栏顶栏（含 Logo 区）+ 浅色侧边栏，方正小圆角，信息克制 */
+[data-style='gov'] {
+    --background: #f4f5f7;
+    --radius: 0.125rem;
+    --panel-shadow: 0 0 0 1px #dcdfe5;
+    --header-bg: var(--brand);
+    --header-fg: #ffffff;
+    --header-muted: rgb(255 255 255 / 0.88);
+    --header-hover: rgb(255 255 255 / 0.14);
+    --header-divider: rgb(255 255 255 / 0.25);
+    --header-primary: #ffffff;
+    --header-primary-fg: var(--brand);
+    /* 品牌色顶栏上的角标改为白底，避免与顶栏同色 */
+    --header-badge-bg: #ffffff;
+    --header-badge-fg: var(--destructive);
+    --header-shadow: none;
+    --sidebar-bg: #ffffff;
+    --sidebar-shadow: inset -1px 0 0 #dcdfe5;
+    --sidebar-divider: #e4e6eb;
+    --sidebar-logo-bg: var(--brand);
+    --sidebar-footer-fg: #8f959e;
+    --logo-mark-bg: rgb(255 255 255 / 0.18);
+    --menu-fg: #3b4048;
+    --menu-hover-fg: var(--brand);
+    --menu-hover-bg: #f2f3f5;
+    --menu-group-active-fg: var(--brand);
+    --submenu-bg: #fafbfc;
+    --menu-active-bg: var(--accent);
+    --menu-active-fg: var(--brand);
+    /* 直角风格：选中项只用浅色底 + 品牌色文字，不加圆头竖条 */
+    --menu-active-bar: transparent;
+}
+
+/* 悬浮：侧边栏与顶栏为独立悬浮卡片，页签为白色胶囊，较大圆角与柔和阴影 */
+[data-style='soft'] {
+    --background: color-mix(in oklab, var(--brand) 3%, #f7f8fa);
+    --radius: 0.625rem;
+    --panel-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+    --header-bg: #ffffff;
+    --tabs-bg: transparent;
+    --sidebar-bg: #ffffff;
+    --sidebar-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(15 23 42 / 0.12);
+    --sidebar-divider: #eceef2;
+    --sidebar-logo-bg: transparent;
+    --sidebar-logo-fg: #1f2329;
+    --sidebar-footer-fg: #8f959e;
+    --logo-mark-bg: var(--brand);
+    --menu-fg: #4e5560;
+    --menu-hover-fg: #1f2329;
+    --menu-hover-bg: #f4f5f7;
+    --menu-group-active-fg: #1f2329;
+    --submenu-bg: transparent;
+    --menu-active-bg: var(--accent);
+    --menu-active-fg: var(--brand);
+    --menu-active-bar: transparent;
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    /* 正文 14px，辅助文字 12px（text-xs） */
+    @apply bg-background text-sm text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* ========== 布局组件样式（消费上方变量，随风格变化） ========== */
+@layer components {
+  /* 内容面板：卡片、表格容器、筛选区等 */
+  .panel {
+    background: var(--card);
+    border-radius: calc(var(--radius) * 1.4);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .app-header {
+    position: relative;
+    z-index: 10;
+    background: var(--header-bg);
+    box-shadow: var(--header-shadow);
+    /* 顶栏内的文字、图标按钮、分隔线、头像随顶栏底色切换 */
+    --foreground: var(--header-fg);
+    --muted-foreground: var(--header-muted);
+    --muted: var(--header-hover);
+    --border: var(--header-divider);
+    --primary: var(--header-primary);
+    --primary-foreground: var(--header-primary-fg);
+    color: var(--foreground);
+  }
+
+  .header-badge {
+    background: var(--header-badge-bg);
+    color: var(--header-badge-fg);
+  }
+
+  .app-sidebar {
+    background: var(--sidebar-bg);
+    box-shadow: var(--sidebar-shadow);
+    color: var(--menu-fg);
+  }
+  .app-logo {
+    background: var(--sidebar-logo-bg);
+    color: var(--sidebar-logo-fg);
+    transition: filter 0.15s;
+  }
+  .app-logo:hover {
+    filter: brightness(0.95);
+  }
+  .app-logo-mark {
+    background: var(--logo-mark-bg);
+    color: #fff;
+  }
+  .sidebar-footer {
+    border-top: 1px solid var(--sidebar-divider);
+    color: var(--sidebar-footer-fg);
+  }
+  /* 侧边栏底部的折叠按钮（紧凑顶栏时） */
+  .sidebar-toggle {
+    color: var(--sidebar-footer-fg);
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .sidebar-toggle:hover {
+    color: var(--menu-hover-fg);
+    background: var(--menu-hover-bg);
+  }
+
+  .menu-group,
+  .menu-item {
+    position: relative;
+    color: var(--menu-fg);
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .menu-group:hover,
+  .menu-item:hover {
+    color: var(--menu-hover-fg);
+    background: var(--menu-hover-bg);
+  }
+  .menu-group[data-active='true'] {
+    color: var(--menu-group-active-fg);
+    font-weight: 500;
+  }
+  .submenu {
+    background: var(--submenu-bg);
+  }
+  .menu-item[aria-current='page'],
+  .menu-icon[data-active='true'] {
+    background: var(--menu-active-bg);
+    color: var(--menu-active-fg);
+    font-weight: 500;
+  }
+  .menu-item[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset: 6px auto 6px 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--menu-active-bar);
+  }
+
+  /*
+   * 页签
+   * - 经典 / 分栏，以及页签在顶栏中时：下划线式，选中项品牌色文字 + 底部品牌色线
+   * - 政企：直角风格，选中项与页面背景同色、与内容区相连（不用下划线）
+   * - 悬浮：胶囊式
+   * 关闭按钮仅在悬停或选中时出现
+   */
+  .app-tabs {
+    background: var(--tabs-bg, #fff);
+    /* 用内阴影画底线，选中页签的下划线叠在其上 */
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+  .page-tab {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    height: 100%;
+    padding: 0 0.875rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s, background-color 0.15s;
+  }
+  /* 选中下划线：与文字（含关闭按钮）同宽 */
+  .page-tab::after {
+    content: '';
+    position: absolute;
+    right: 0.875rem;
+    bottom: 0;
+    left: 0.875rem;
+    height: 2px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background-color 0.15s;
+  }
+  /* 悬停样式只作用于未选中页签，避免覆盖选中态 */
+  .page-tab:not([data-active='true']):hover {
+    color: var(--foreground);
+  }
+  .page-tab[data-active='true'] {
+    color: var(--tab-active-fg);
+    font-weight: 500;
+  }
+  .page-tab[data-active='true']::after {
+    background: var(--tab-active-fg);
+  }
+  .page-tab-close {
+    display: flex;
+    width: 0;
+    margin-left: -0.375rem;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 999px;
+    opacity: 0;
+    transition: width 0.15s, margin 0.15s, opacity 0.15s;
+  }
+  .page-tab:hover .page-tab-close,
+  .page-tab[data-active='true'] .page-tab-close {
+    width: 1rem;
+    margin: 0 -0.375rem 0 0;
+    padding: 2px;
+    opacity: 0.6;
+  }
+  .page-tab .page-tab-close:hover {
+    opacity: 1;
+    background: color-mix(in oklab, currentColor 15%, transparent);
+  }
+
+  /* 页签栏右侧的下拉按钮：与顶栏图标按钮一致 */
+  .app-tabs-more {
+    color: var(--muted-foreground);
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .app-tabs-more:hover,
+  .app-tabs-more[data-state='open'] {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+
+  [data-style='soft'] .menu-group,
+  [data-style='soft'] .menu-item {
+    border-radius: 999px;
+  }
+
+  /* 分栏：图标栏 + 浮出的二级菜单 */
+  .nav-rail {
+    background: var(--rail-bg);
+    color: var(--rail-fg);
+  }
+  .rail-item {
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .rail-item:hover,
+  .rail-item[data-open='true'] {
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+  .rail-item[data-active='true'] {
+    background: var(--brand-on-dark);
+    color: #fff;
+  }
+  .flyout-title {
+    border-bottom: 1px solid var(--border);
+  }
+  .subnav-item {
+    color: #3b4048;
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .subnav-item:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .subnav-item[aria-current='page'] {
+    background: var(--accent);
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  .app-tabs-list {
+    align-items: stretch;
+    /* 右端渐隐，页签过多时提示可横向滚动，替代生硬的分隔线 */
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+  [data-style='soft'] .app-tabs-list {
+    align-items: center;
+  }
+
+  /* 政企（独立页签栏）：下划线式 */
+  /* 政企：直角风格不用下划线；选中项与页面背景同色，盖住页签栏底线，与下方内容连成一体 */
+  [data-style='gov'] .page-tab::after {
+    display: none;
+  }
+  [data-style='gov'] .page-tab:not([data-active='true']):hover {
+    background: var(--muted);
+  }
+  [data-style='gov'] .page-tab[data-active='true'] {
+    background: var(--background);
+    color: var(--brand);
+  }
+
+
+  /* 悬浮：每个页签都是独立的白色胶囊，选中项品牌色填充 */
+  [data-style='soft'] .page-tab {
+    height: 1.875rem;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 2px 6px -2px rgb(15 23 42 / 0.08);
+  }
+  [data-style='soft'] .page-tab::after {
+    display: none;
+  }
+  [data-style='soft'] .page-tab:not([data-active='true']):hover {
+    background: var(--card);
+    color: var(--primary);
+  }
+  [data-style='soft'] .page-tab[data-active='true'] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 2px 6px -2px rgb(15 23 42 / 0.08);
+  }
+}
+
+/*
+ * 悬浮风格的布局调整：侧边栏、顶栏脱离边缘成为独立圆角卡片，页签栏融入背景
+ * 放在 layer 之外，以覆盖组件上的 Tailwind 工具类（h-full、border-l 等）
+ */
+[data-style='soft'] .app-sidebar {
+    height: calc(100% - 1.5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+[data-style='soft'] .app-header {
+    /* 左右与内容区面板（p-5）对齐，顶部与侧边栏对齐 */
+    margin: 0.75rem 1.25rem 0;
+    padding: 0 0.75rem 0 0.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--sidebar-shadow);
+}
+[data-style='soft'] .app-tabs {
+    height: 3.25rem;
+    padding: 0 0.5rem;
+    box-shadow: none;
+}
+[data-style='soft'] .app-tabs-list {
+    gap: 0.5rem;
+    /* 给胶囊阴影留出空间，避免被横向滚动容器裁切 */
+    padding-block: 0.5rem;
+}
+/* 悬浮且页签在顶栏卡片内：未选中页签用浅灰底，不再叠加阴影 */
+[data-style='soft'] .app-tabs-inline .page-tab:not([data-active='true']) {
+    background: var(--muted);
+    box-shadow: none;
+}
+/* 悬浮 + 紧凑顶栏：胶囊略小，放进变薄的顶栏卡片 */
+[data-style='soft'] .app-tabs-inline .app-tabs-list {
+    padding-block: 0.25rem;
+}
+[data-style='soft'] .app-tabs-inline .page-tab {
+    height: 1.75rem;
+}
+[data-style='soft'] .app-tabs-more {
+    margin-right: 0.75rem;
+}
