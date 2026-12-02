@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // 线上部署在 pmvitamin.com/projects/QS-SRM-Project/ 子路径，资源使用相对路径
+  base: './',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5180,

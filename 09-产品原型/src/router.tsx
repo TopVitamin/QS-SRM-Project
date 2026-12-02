@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createHashRouter, Navigate } from 'react-router'
 import { BuyerLayout, PortalLayout } from '@/layouts/layouts'
 import TodoPage from '@/pages/buyer/todo'
 import { OrderLinesPage, RiskPage } from '@/pages/buyer/lines'
@@ -12,7 +12,8 @@ import { PortalAsnPage, PortalReturnsPage, PortalShipNewPage, PortalShipPage } f
 import { PortalCompanyPage, PortalPaymentsPage, PortalStatementDetailPage, PortalStatementsPage } from '@/pages/portal/finance'
 import { H5Layout, H5OrderPage, H5OrdersPage, H5PayPage, H5ShipPage, H5TodoPage } from '@/pages/h5/h5'
 
-export const router = createBrowserRouter([
+/** 哈希路由：部署在子路径下刷新任意页面都不会 404 */
+export const router = createHashRouter([
   { path: '/', element: <Navigate to="/buyer/todo" replace /> },
   {
     path: '/buyer',
